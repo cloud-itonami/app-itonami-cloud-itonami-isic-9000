@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionIntake } from './ProductionIntake.js';
+import type { Isic9000SchemeEntry } from './Isic9000SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RightsClearance {
+export namespace Isic9000Receipt {
   export type PropertyKeys =
-    | 'clearedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCleared'
-    | 'licenseType'
-    | 'rightsHolder'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workTitle';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly productionIntake: $SingleLinkAccessor<ProductionIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9000SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClearedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly clearedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace RightsClearance {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace RightsClearance {
     /**
      *   property status: active
      *
-     *   display name: 'IsCleared'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCleared: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RightsHolder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rightsHolder: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace RightsClearance {
     /**
      *   property status: active
      *
-     *   display name: 'WorkTitle'
+     *   display name: 'VerifiedAt'
      */
-    readonly workTitle: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RightsClearance, RightsClearance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9000Receipt, Isic9000Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RightsClearance.Props = keyof RightsClearance.Props,
-  > = $Osdk.Instance<RightsClearance, OPTIONS, K>;
+    K extends keyof Isic9000Receipt.Props = keyof Isic9000Receipt.Props,
+  > = $Osdk.Instance<Isic9000Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RightsClearance.Props = keyof RightsClearance.Props,
+    K extends keyof Isic9000Receipt.Props = keyof Isic9000Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RightsClearance extends $ObjectTypeDefinition {
+export interface Isic9000Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RightsClearance';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9000Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RightsClearance.ObjectSet;
-    props: RightsClearance.Props;
-    linksType: RightsClearance.Links;
-    strictProps: RightsClearance.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RightsClearance';
-    description: 'Screening record for intellectual property and usage rights associated with a production.';
-    displayName: 'Rights Clearance';
+    objectSet: Isic9000Receipt.ObjectSet;
+    props: Isic9000Receipt.Props;
+    linksType: Isic9000Receipt.Links;
+    strictProps: Isic9000Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9000Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9000.';
+    displayName: 'ISIC-9000 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface RightsClearance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionIntake: $ObjectMetadata.Link<ProductionIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9000SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClearedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      clearedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface RightsClearance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface RightsClearance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCleared'
+       *   display name: 'OntologyVerificationState'
        */
-      isCleared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'ReceiptId'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RightsHolder'
+       *   display name: 'RepositoryAnchorId'
        */
-      rightsHolder: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface RightsClearance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkTitle'
+       *   display name: 'VerifiedAt'
        */
-      workTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RightsClearance';
+    rid: 'ri.Isic9000Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RightsClearance = {
+export const Isic9000Receipt = {
   type: 'object',
-  apiName: 'RightsClearance',
+  apiName: 'Isic9000Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RightsClearance',
+    rid: 'ri.Isic9000Receipt',
   },
-} satisfies RightsClearance & { internalDoNotUseMetadata: { rid: string } } as RightsClearance;
+} satisfies Isic9000Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9000Receipt;
